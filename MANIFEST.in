@@ -1,0 +1,9 @@
+include start-printstudio.cmd start-printstudio.sh
+include AGENTS.md main.py LICENSE README.md CHANGELOG.md uv.lock .gitignore
+recursive-include docs *.md *.png *.txt *.log *.json
+recursive-include examples *.jpg *.pdf *.printstudio *.csv *.json
+prune examples/output
+recursive-include scripts *.py
+recursive-include packaging *
+recursive-include .github *.yml
+recursive-include tests *.py *.printstudio

@@ -1,0 +1,8 @@
+{
+  "steps": [
+    {"action": "import", "paths": ["landscape-01.jpg", "landscape-02.jpg", "landscape-03.jpg"]},
+    {"action": "effects", "values": {"trim": true, "contrast": 1.1}},
+    {"action": "grid", "options": {"rows": 2, "cols": 2, "labels": true, "border": true}},
+    {"action": "export_pdf", "path": "output/contact-sheet.pdf", "dpi": 300}
+  ]
+}

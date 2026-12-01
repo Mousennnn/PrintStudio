@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Print Studio
+Comment=Offline desktop print and imposition workstation
+Exec=PrintStudio gui %f
+Icon=printstudio
+Terminal=false
+Categories=Office;Graphics;

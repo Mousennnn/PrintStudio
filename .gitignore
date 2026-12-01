@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+*.spec
+.DS_Store
+Thumbs.db
+
+examples/output/
+
+# Local validation outputs
+/docs/development/validation/

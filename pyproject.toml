@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "print-studio-workstation"
+version = "1.0.0rc1"
+description = "Offline desktop print and imposition workstation"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = [
+  "PySide6>=6.7,<7", "PyMuPDF>=1.26,<2", "Pillow>=11.3,<14",
+  "qrcode>=8,<9", "openpyxl>=3.1,<4", "reportlab>=4,<5", "markdown-it-py>=3,<5",
+  "packaging>=24,<27",
+]
+
+[project.optional-dependencies]
+vision = ["opencv-contrib-python-headless>=4.9,<5"]
+raw = ["rawpy>=0.24,<1"]
+heic = ["pillow-heif>=0.20"]
+office = ["pywin32>=306; sys_platform == 'win32'"]
+dev = ["pytest>=8", "ruff>=0.11"]
+package = ["pyinstaller>=6"]
+
+[project.scripts]
+printstudio = "printstudio.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["printstudio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+printstudio = ["data/*.printstudio", "data/templates/*.png"]

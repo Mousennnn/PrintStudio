@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "sources",
+      "type": "import",
+      "inputs": {},
+      "params": {
+        "paths": [
+          "landscape-01.jpg",
+          "landscape-02.jpg",
+          "mixed-sizes.pdf"
+        ]
+      },
+      "position": [
+        10,
+        100
+      ]
+    },
+    {
+      "id": "split",
+      "type": "branch",
+      "inputs": {
+        "assets": "sources.assets"
+      },
+      "params": {
+        "types": [
+          "jpg"
+        ]
+      },
+      "position": [
+        215,
+        100
+      ]
+    },
+    {
+      "id": "photos",
+      "type": "layout",
+      "inputs": {
+        "assets": "split.match"
+      },
+      "params": {
+        "tool": "nup",
+        "options": {
+          "rows": 1,
+          "cols": 2
+        }
+      },
+      "position": [
+        425,
+        40
+      ]
+    },
+    {
+      "id": "document",
+      "type": "layout",
+      "inputs": {
+        "assets": "split.other"
+      },
+      "params": {
+        "tool": "nup",
+        "options": {
+          "rows": 2,
+          "cols": 2
+        }
+      },
+      "position": [
+        425,
+        175
+      ]
+    },
+    {
+      "id": "book",
+      "type": "append",
+      "inputs": {
+        "first": "photos.document",
+        "second": "document.document"
+      },
+      "params": {},
+      "position": [
+        640,
+        100
+      ]
+    },
+    {
+      "id": "export",
+      "type": "export",
+      "inputs": {
+        "document": "book.document"
+      },
+      "params": {
+        "path": "output/photos-and-pages.pdf"
+      },
+      "position": [
+        850,
+        100
+      ]
+    },
+    {
+      "id": "hash",
+      "type": "manifest",
+      "inputs": {
+        "file": "export.file"
+      },
+      "params": {
+        "path": "output/photos-and-pages.json"
+      },
+      "position": [
+        1060,
+        100
+      ]
+    }
+  ]
+}
